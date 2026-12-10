@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101413">
+  <meta name="description" content="用卷帘窗或试听练习调式级数、和弦和音程，查阅和弦的音程构成。">
+  <title>卷帘窗练习室 · Rollnote</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><img src="./mark.svg" alt="" width="36" height="36"><span>Rollnote</span><span class="brand-cn">卷帘窗练习室</span></div>
+      <nav class="site-nav" aria-label="页面导航"><a href="#practice" id="practice-link" aria-current="page">练习室</a><a href="#knowledge" id="knowledge-link">和弦知识</a></nav>
+      <div class="daily" aria-label="今日答对题数与总题数"><span class="daily-dot" aria-hidden="true"></span>今日答对 <b id="daily-score">0 / 0</b></div>
+    </div>
+  </header>
+  <main id="practice">
+    <nav class="mode-tabs" aria-label="练习模式">
+      <button type="button" data-mode="degree" aria-pressed="true"><span class="mode-icon steps" aria-hidden="true"></span>调式级数</button>
+      <button type="button" data-mode="chord" aria-pressed="false"><span class="mode-icon stack" aria-hidden="true"></span>和弦辨认</button>
+      <button type="button" data-mode="interval" aria-pressed="false"><span class="mode-icon interval-icon" aria-hidden="true"></span>音程辨认</button>
+    </nav>
+    <div class="question-head">
+      <div><p class="context" id="context"></p><h1 id="question" tabindex="-1"></h1></div>
+    </div>
+    <div class="practice-settings" id="settings" aria-label="题目设置">
+      <fieldset data-for="degree"><legend>调式范围</legend><div class="levels"><button type="button" data-setting="family" data-value="tonal">常规大小调</button><button type="button" data-setting="family" data-value="church">中古调式</button></div></fieldset>
+      <fieldset data-for="chord" hidden><legend>和弦难度</legend><div class="levels" id="levels"></div></fieldset>
+      <fieldset data-for="chord" hidden><legend>排列</legend><div class="levels"><button type="button" data-setting="order" data-value="root">原位</button><button type="button" data-setting="order" data-value="mixed">打乱与转位</button></div></fieldset>
+      <fieldset data-for="chord" hidden><legend>音域</legend><div class="levels"><button type="button" data-setting="register" data-value="compact">单八度</button><button type="button" data-setting="register" data-value="wide">跨八度</button></div></fieldset>
+      <fieldset data-for="interval" hidden><legend>音程范围</legend><div class="levels"><button type="button" data-setting="intervalRange" data-value="simple">一八度内</button><button type="button" data-setting="intervalRange" data-value="compound">含复音程</button></div></fieldset>
+      <fieldset class="view-setting"><legend>显示方式</legend><div class="levels"><button type="button" data-setting="view" data-value="roll">卷帘窗与音名</button><button type="button" data-setting="view" data-value="hidden">隐藏卷帘窗</button></div></fieldset>
+    </div>
+    <div class="workbench">
+      <section class="panel roll-panel" aria-labelledby="roll-title">
+        <div class="panel-head"><h2 id="roll-title"><span class="panel-icon grid-icon" aria-hidden="true"></span><span id="roll-title-text">卷帘窗</span></h2><button type="button" class="listen" id="listen" aria-label="试听主音和目标音"><span class="play-icon" aria-hidden="true"></span><span id="listen-label">试听</span></button></div>
+        <div class="sequencer" id="roll" aria-hidden="true"></div>
+        <div class="roll-caption" id="roll-caption"></div>
+        <div id="listening-view" class="listening-view" hidden>
+          <p id="listening-instruction"></p>
+          <div class="listening-actions"><button type="button" class="quiet-button" id="reveal" aria-expanded="false" aria-controls="revealed-notes">显示题目音名</button><button type="button" class="quiet-button" id="reference-tone" hidden>听参考音 C5</button></div>
+          <p id="revealed-notes" class="revealed-notes" hidden></p>
+        </div>
+        <span class="sr-only" id="sound-status" role="status"></span>
+      </section>
+      <section class="panel answer-panel" aria-labelledby="answer-title">
+        <div class="panel-head"><h2 id="answer-title"><span class="panel-icon answer-icon" aria-hidden="true"></span>选择答案</h2></div>
+        <div class="answer-body">
+          <div id="answer-options"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+          <button type="button" class="confirm" id="submit" disabled><span id="submit-text">确认答案</span><span class="key-return" aria-hidden="true">↵</span></button>
+        </div>
+      </section>
+    </div>
+    <div class="shortcut-help" id="shortcuts"></div>
+  </main>
+  <main id="knowledge" hidden>
+    <h1 tabindex="-1" id="knowledge-title">和弦知识</h1>
+    <p class="reference-intro">以自然大调为准，1 是主音。罗马数字标记和弦根音，组成音在一个八度内高亮显示。根音为 I 时，九音记作 2，十一音记作 4。</p>
+    <div class="reference-controls">
+      <fieldset><legend>和弦类别</legend><div id="reference-groups" class="levels"></div></fieldset>
+      <label class="reference-root">根音级数 <select id="reference-root"></select></label>
+    </div>
+    <div id="reference-content"></div>
+  </main>
+  <noscript>请启用 JavaScript，以开始调式和和弦练习。</noscript>
+</body>
+</html>
